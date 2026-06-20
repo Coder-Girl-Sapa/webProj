@@ -1,15 +1,23 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% block content %}
+<section class="dashboard section-frame">
+    <p class="eyebrow">Verified account</p>
+    <h1>WELCOME, {{ current_user.username }}</h1>
+    <p class="muted">Your email is verified. This protected page only opens after login.</p>
+</section>
 
-    <h2>Welcome, {{ username }}!</h2>
-
-    <p>You are now logged in.</p>
-
-    <a href="{{ url_for('logout') }}">Logout</a>
-
-</body>
-</html>
+<section class="race-panel section-frame" data-f1-section>
+    <div class="section-heading-row">
+        <div>
+            <p class="eyebrow">Member area</p>
+            <h2>F1 races</h2>
+        </div>
+        <form class="year-form" data-year-form>
+            <input type="number" min="2023" max="2030" name="year" value="2026" aria-label="F1 year">
+            <button type="submit">Load</button>
+        </form>
+    </div>
+    <div class="race-status" data-f1-status>Loading race data...</div>
+    <div class="race-grid" data-f1-races></div>
+</section>
+{% endblock %}

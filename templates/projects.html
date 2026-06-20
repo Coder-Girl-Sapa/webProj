@@ -1,18 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    
-        <div class="container">
-        <a href="index.html" class="titles">HOME</a>
-        <a href="writing.html" class="titles">BLOG</a>
-        <a href="projects.html" class="titles">WRITING</a>
+{% extends 'base.html' %}
+{% block content %}
+<section class="project-hero section-frame">
+    <div class="top-nav-like">
+        <span>Home</span>
+        <span>Writing</span>
+        <span>Projects</span>
     </div>
+    <div class="image-block"></div>
+    <p class="center-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This page uses the same dark portfolio structure but displays live Formula 1 race data below.</p>
+</section>
 
-</body>
-</html>
+<section class="race-panel section-frame" data-f1-section>
+    <div class="section-heading-row">
+        <div>
+            <p class="eyebrow">Projects</p>
+            <h2>F1 API Display</h2>
+        </div>
+        <form class="year-form" data-year-form>
+            <input type="number" min="2023" max="2030" name="year" value="2026" aria-label="F1 year">
+            <button type="submit">Load</button>
+        </form>
+    </div>
+    <div class="race-status" data-f1-status>Loading race data...</div>
+    <div class="race-grid" data-f1-races></div>
+</section>
+{% endblock %}

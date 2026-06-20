@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="auth-card section-frame">
+    <p class="eyebrow">Email verification</p>
+    <h1>RESEND LINK</h1>
+    <form method="post" class="auth-form">
+        <label>
+            Email
+            <input type="email" name="email" required autocomplete="email">
+        </label>
+        <button type="submit">Resend verification</button>
+    </form>
+</section>
+{% endblock %}

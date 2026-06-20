@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="auth-card section-frame">
+    <p class="eyebrow">Email verification</p>
+    <h1>CHECK YOUR EMAIL</h1>
+    {% if email_sent %}
+        <p class="muted">A verification link was sent to <strong>{{ email }}</strong>. Open that email and click the link before logging in.</p>
+    {% else %}
+        <p class="muted">SMTP is not configured, so the app printed the verification link in your Flask terminal for local testing.</p>
+        <p class="muted">Email: <strong>{{ email }}</strong></p>
+    {% endif %}
+    <p class="form-link"><a href="{{ url_for('login') }}">Back to login</a></p>
+</section>
+{% endblock %}
